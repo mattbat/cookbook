@@ -10,7 +10,7 @@ scripts:
   <h1 class="visually-hidden">Search</h1>
   <form class="searchbox" action="{{ '/search/' | url }}" role="search">
     {% icon "search" %}
-    <input type="search" name="q" placeholder="Search recipes or ingredients" aria-label="Search recipes" autocomplete="off" enterkeyhint="search">
+    <input type="search" name="q" placeholder="Search our family recipes…" aria-label="Search recipes" autocomplete="off" enterkeyhint="search">
   </form>
   {% set chipAll = true %}{% include "category-chips.njk" %}
   <p class="search-status" role="status" aria-live="polite">{{ collections.recipes.length }} recipes</p>

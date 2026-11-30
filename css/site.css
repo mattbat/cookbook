@@ -318,6 +318,26 @@ main {
 @media (hover: hover) { .chip:hover { background: var(--accent-soft); } }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 
+/* Category chips wrap instead of scrolling; the less common ones fold under "More categories" */
+.chips-wrap { flex-wrap: wrap; overflow: visible; margin: 0 0 8px; padding: 4px 0 8px; }
+.chips-wrap .chip { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.chips-more { flex-basis: 100%; }
+.chips-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 4px;
+  color: var(--accent);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+  list-style: none;
+}
+.chips-more summary::-webkit-details-marker { display: none; }
+.chips-more summary::after { content: "\00a0\25BE"; }
+.chips-more[open] summary::after { content: "\00a0\25B4"; }
+.chips-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.chips-more .chips-wrap { padding-top: 2px; margin-bottom: 0; }
+
 .shelf { margin-top: 28px; }
 .more { margin-top: 16px; font-family: var(--sans); font-weight: 600; }
 
