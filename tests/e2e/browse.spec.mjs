@@ -3,10 +3,10 @@ import fs from 'node:fs'
 
 const recipeCount = fs.readdirSync(new URL('../../_recipes/', import.meta.url)).filter((f) => f.endsWith('.md')).length
 
-test('home page shows featured and recent recipes that open', async ({ page }) => {
+test('home page shows today’s picks and recent recipes that open', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByRole('heading', { level: 1, name: 'Batchelder Recipes' })).toBeAttached()
-  await expect(page.getByRole('heading', { name: 'Featured' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Today’s picks' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Recently added' })).toBeVisible()
 
   const card = page.locator('.card').first()
@@ -84,4 +84,30 @@ test('less common categories are folded under More categories', async ({ page })
   await nav.getByRole('link', { name: 'Meat' }).click()
   await expect(page).toHaveURL(/search\/\?tag=meat$/)
   await expect(page.getByRole('navigation', { name: 'Categories' }).getByRole('link', { name: 'Meat' })).toBeVisible()
+})
+
+test('today’s picks are four recipes that stay the same all day and change on another day', async ({ page }) => {
+  const picks = () => page.locator('[data-picks] .card .card-title').allTextContents()
+
+  await page.clock.install({ time: new Date('2026-03-10T09:00:00') })
+  await page.goto('./')
+  const monday = await picks()
+  expect(monday).toHaveLength(4)
+  expect(new Set(monday).size).toBe(4)
+
+  await page.clock.setSystemTime(new Date('2026-03-10T21:30:00'))
+  await page.reload()
+  expect(await picks()).toEqual(monday)
+
+  await page.clock.setSystemTime(new Date('2026-03-11T09:00:00'))
+  await page.reload()
+  expect(await picks()).not.toEqual(monday)
+})
+
+test('home and search tab have the search bar in the same place', async ({ page }) => {
+  const box = () => page.getByRole('searchbox').boundingBox()
+  await page.goto('./')
+  const home = await box()
+  await page.goto('search/')
+  expect(await box()).toEqual(home)
 })

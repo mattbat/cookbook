@@ -24,7 +24,6 @@ Recipes are plain markdown so they stay usable whatever the website becomes. Kee
   - `servings`: a number; add `servingsUnit: Cups` (or Pints, Cookies…) when it isn't people
   - `author`: who makes it in the family; `source`: where it came from, as a name; `sourceUrl`: a link to the original
   - `tags`: lowercase, from the list in `tests/content/recipes.test.mjs` (add new ones there)
-  - `featured: true` puts a recipe on the home page's Featured shelf
 - **Sections**: `## Ingredients`, `## Steps`, `## Notes`, and when needed `## Tools` (equipment) and
   `## Videos` (`- Cook: <https://…>`). Sub-groups go under `### Crust`, `### Filling`…
 - **Ingredients**: `- amount unit item, prep (note)`, e.g. `- 1½ cups red onion, finely chopped`
