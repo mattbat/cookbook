@@ -25,7 +25,10 @@ const PRECACHE = [
 ].map((path) => BASE + path)
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(STATIC).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()))
+  // `cache: 'reload'` skips the browser's own 10-minute cache (GitHub Pages sends max-age=600),
+  // so a new version never saves old copies of its files
+  const fresh = PRECACHE.map((url) => new Request(url, { cache: 'reload' }))
+  event.waitUntil(caches.open(STATIC).then((cache) => cache.addAll(fresh)).then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
@@ -58,9 +61,11 @@ self.addEventListener('fetch', (event) => {
 })
 
 // Fresh from the network when possible (and saved for later); the saved copy otherwise.
+// `cache: 'no-cache'` asks the server whether the file changed (a quick "not modified" when it
+// hasn't) instead of trusting the browser's 10-minute cache, so a new version shows up at once.
 async function networkFirst (request) {
   const cache = await caches.open(PAGES)
-  const network = fetch(request).then((response) => {
+  const network = fetch(request, { cache: 'no-cache' }).then((response) => {
     if (response.ok) cache.put(request, response.clone())
     return response
   })
