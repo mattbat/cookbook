@@ -25,15 +25,16 @@ useSiteTitle: true
   <button type="button" class="install-close" aria-label="Not now">&times;</button>
 </aside>
 
-{%- set featured = collections.recipes | featured | newestFirst %}
-{%- if featured.length %}
-<section class="shelf">
-  <h2>Featured</h2>
-  <div class="cards">
-    {%- for recipe in featured %}{% include "recipe-card.njk" %}{% endfor %}
+{#- Four recipes that change every day. Without JavaScript you get the newest four; picks.js (in app.js) chooses from the pool below, using the date, so everyone sees the same picks on the same day. #}
+<section class="shelf" data-picks>
+  <h2>Today&rsquo;s picks</h2>
+  <div class="cards" data-picks-cards>
+    {%- for recipe in collections.recipes | newestFirst | limit(4) %}{% include "recipe-card.njk" %}{% endfor %}
   </div>
+  <template data-picks-pool>
+    {%- for recipe in collections.recipes | byTitle %}{% include "recipe-card.njk" %}{% endfor %}
+  </template>
 </section>
-{%- endif %}
 
 <section class="shelf">
   <h2>Recently added</h2>

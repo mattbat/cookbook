@@ -134,3 +134,29 @@ window.Cookbook = window.Cookbook || {}
     }
   }
 })()
+
+// Home page: "Today's picks" are four recipes chosen by the date, so they change every day
+// and everyone sees the same ones. The same date always gives the same shuffle.
+;(function () {
+  var shelf = document.querySelector('[data-picks]')
+  var pool = shelf && shelf.querySelector('template[data-picks-pool]')
+  if (!pool) return
+  var cards = Array.prototype.slice.call(pool.content.querySelectorAll('.card'))
+  var target = shelf.querySelector('[data-picks-cards]')
+  var count = target.children.length || 4
+  if (cards.length <= count) return
+
+  var now = new Date()
+  var seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate()
+  function random () { // mulberry32: small seeded random numbers
+    seed = (seed + 0x6D2B79F5) | 0
+    var t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+  for (var i = cards.length - 1; i > 0; i--) {
+    var j = Math.floor(random() * (i + 1))
+    var swap = cards[i]; cards[i] = cards[j]; cards[j] = swap
+  }
+  target.replaceChildren.apply(target, cards.slice(0, count).map(function (card) { return document.importNode(card, true) }))
+})()

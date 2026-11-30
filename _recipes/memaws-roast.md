@@ -6,7 +6,6 @@ prep_time: 15
 cooking_time: 210
 servings: 8
 category: main
-featured: true
 tags: [main, beef]
 ---
 # Memaw's Roast

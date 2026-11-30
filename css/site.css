@@ -258,14 +258,14 @@ main {
 
 /* --- Home --- */
 
-.hero { padding: 8px 0 12px; }
+.hero { padding: 0 0 4px; }
 .hero h1 { margin-bottom: 4px; }
 
 .searchbox {
   position: relative;
   display: flex;
   align-items: center;
-  margin: 16px 0;
+  margin: 0 0 12px;
 }
 .searchbox .icon {
   position: absolute;
@@ -319,7 +319,7 @@ main {
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 
 /* Category chips wrap instead of scrolling; the less common ones fold under "More categories" */
-.chips-wrap { flex-wrap: wrap; overflow: visible; margin: 0 0 8px; padding: 4px 0 8px; }
+.chips-wrap { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0 0 4px; }
 .chips-wrap .chip { min-height: 36px; padding: 0 14px; font-size: 14px; }
 .chips-more { flex-basis: 100%; }
 .chips-more summary {
@@ -339,6 +339,7 @@ main {
 .chips-more .chips-wrap { padding-top: 2px; margin-bottom: 0; }
 
 .shelf { margin-top: 28px; }
+.hero ~ .shelf[data-picks] { margin-top: 20px; }
 .more { margin-top: 16px; font-family: var(--sans); font-weight: 600; }
 
 /* --- Recipe cards: every photo the same shape --- */
