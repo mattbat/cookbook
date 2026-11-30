@@ -40,7 +40,11 @@
     })
 
     chips.forEach(function (chip) {
-      chip.setAttribute('aria-pressed', chip.dataset.tag === tag ? 'true' : 'false')
+      var pressed = chip.dataset.tag === tag
+      chip.setAttribute('aria-pressed', pressed ? 'true' : 'false')
+      // Keep a chosen category visible even if it lives under "More categories"
+      var more = chip.closest('details')
+      if (pressed && tag && more) more.open = true
     })
     status.textContent = shown.length === 1 ? '1 recipe' : shown.length + ' recipes'
     empty.hidden = shown.length > 0

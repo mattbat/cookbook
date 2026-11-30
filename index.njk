@@ -5,11 +5,10 @@ subtitle: A cookbook of our favorite family recipes
 useSiteTitle: true
 ---
 <section class="hero">
-  <h1>{{ title }}</h1>
-  <p class="lede">{{ subtitle }}</p>
+  <h1 class="visually-hidden">{{ title }}</h1>
   <form class="searchbox" action="{{ '/search/' | url }}" role="search">
     {% icon "search" %}
-    <input type="search" name="q" placeholder="Search recipes or ingredients" aria-label="Search recipes" autocomplete="off" enterkeyhint="search">
+    <input type="search" name="q" placeholder="Search our family recipes…" aria-label="Search recipes" autocomplete="off" enterkeyhint="search">
   </form>
   {% include "category-chips.njk" %}
 </section>

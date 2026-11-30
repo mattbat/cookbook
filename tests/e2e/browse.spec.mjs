@@ -5,7 +5,7 @@ const recipeCount = fs.readdirSync(new URL('../../_recipes/', import.meta.url)).
 
 test('home page shows featured and recent recipes that open', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByRole('heading', { level: 1, name: 'Batchelder Recipes' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Batchelder Recipes' })).toBeAttached()
   await expect(page.getByRole('heading', { name: 'Featured' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Recently added' })).toBeVisible()
 
@@ -73,4 +73,15 @@ test('unknown address shows the 404 page', async ({ page }) => {
   const response = await page.goto('recipes/not-a-real-recipe/')
   expect(response.status()).toBe(404)
   await expect(page.getByRole('heading', { name: 'Error 404' })).toBeVisible()
+})
+
+test('less common categories are folded under More categories', async ({ page }) => {
+  await page.goto('./')
+  const nav = page.getByRole('navigation', { name: 'Categories' })
+  await expect(nav.getByRole('link', { name: 'Appetizers' })).toBeVisible()
+  await expect(nav.getByRole('link', { name: 'Meat' })).toBeHidden()
+  await nav.getByText('More categories').click()
+  await nav.getByRole('link', { name: 'Meat' }).click()
+  await expect(page).toHaveURL(/search\/\?tag=meat$/)
+  await expect(page.getByRole('navigation', { name: 'Categories' }).getByRole('link', { name: 'Meat' })).toBeVisible()
 })
